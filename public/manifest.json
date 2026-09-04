@@ -1,0 +1,9 @@
+{
+  "name": "Quick Change",
+  "version": "1.5.0",
+  "manifest_version": 1,
+  "description": "GM-only quick token image changer with automatic original saving, unfiltered library picker, and right-click deletion of saved forms.",
+  "author": "Lukinha",
+  "icon": "/icon.svg",
+  "background_url": "/"
+}

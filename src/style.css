@@ -1,0 +1,23 @@
+:root { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; color: #f4f3ff; background: #16141d; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at top, #262039 0, #16141d 52%); }
+main { padding: 14px; }
+header { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.eyebrow { font-size:10px; letter-spacing:.18em; font-weight:800; color:#a99afc; }
+h1 { font-size:18px; margin:2px 0 0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:270px; }
+button { border:1px solid #3b3650; background:#262231; color:#f4f3ff; border-radius:10px; min-height:36px; padding:0 11px; font-weight:700; cursor:pointer; }
+button:hover { background:#312b42; }
+.primary { background:#7657f5; border-color:#8b73ff; }
+.primary:hover { background:#8468f8; }
+.iconBtn { width:34px; min-height:34px; padding:0; font-size:20px; }
+.actions { display:grid; grid-template-columns:1.25fr 1fr; gap:8px; }
+.hint { margin:10px 2px 12px; font-size:11px; color:#aaa4b8; line-height:1.4; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; max-height:330px; overflow:auto; padding-right:3px; }
+.card { overflow:hidden; border:1px solid #383247; background:#201d29; border-radius:12px; cursor:pointer; transition:.12s transform,.12s border-color; }
+.card:hover { transform:translateY(-1px); border-color:#8067ef; }
+.card img { display:block; width:100%; height:118px; object-fit:contain; background:repeating-conic-gradient(#25212e 0% 25%, #1d1a24 0% 50%) 50%/14px 14px; }
+.cardFoot { display:flex; align-items:center; justify-content:space-between; gap:5px; padding:7px; }
+.cardFoot > span { font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.mini { display:flex; gap:3px; flex:none; }
+.mini button { min-height:26px; width:27px; padding:0; border-radius:7px; font-size:13px; }
+.empty { grid-column:1/-1; border:1px dashed #423b54; border-radius:12px; padding:28px 16px; text-align:center; color:#aaa4b8; font-size:12px; line-height:1.6; }
