@@ -18,12 +18,15 @@ function readForms(item: Image): SavedForm[] {
   });
 }
 
-async function loadSelectedToken() {
+async function loadSelectedImage() {
   const selection = await OBR.player.getSelection();
   if (!selection || selection.length !== 1) return;
   const items = await OBR.scene.items.getItems(selection);
   const item = items[0];
-  if (item && isImage(item) && item.layer === "CHARACTER") {
+
+  // Não restringe mais à camada CHARACTER: qualquer imagem selecionada
+  // pode ter suas próprias formas salvas.
+  if (item && isImage(item)) {
     token = item;
     forms = readForms(item);
 
@@ -66,7 +69,9 @@ async function apply(form: SavedForm) {
 
 async function addFromLibrary() {
   if ((await OBR.player.getRole()) !== "GM" || !token) return;
-  const picked = await OBR.assets.downloadImages(true, undefined, "CHARACTER");
+
+  // Mantém o seletor na categoria correspondente ao elemento selecionado.
+  const picked = await OBR.assets.downloadImages(true, undefined, token.layer);
   if (!picked?.length) return;
   const urls = new Set(forms.map(f => f.image.url));
   const added: SavedForm[] = picked
@@ -83,24 +88,19 @@ async function addFromLibrary() {
   }
 }
 
-
 async function removeForm(formId: string) {
   if ((await OBR.player.getRole()) !== "GM" || !token) return;
-
   const form = forms.find(f => f.id === formId);
   if (!form) return;
-
-  const ok = window.confirm(`Excluir "${form.name}" das formas salvas deste token?`);
+  const ok = window.confirm(`Excluir "${form.name}" das formas salvas deste elemento?`);
   if (!ok) return;
-
-  const next = forms.filter(f => f.id !== formId);
-  await saveForms(next);
+  await saveForms(forms.filter(f => f.id !== formId));
   render();
 }
 
 function render() {
   if (!token) {
-    root.innerHTML = `<div class="hud empty">Selecione 1 token</div>`;
+    root.innerHTML = `<div class="hud empty">Selecione 1 imagem</div>`;
     return;
   }
   root.innerHTML = `<div class="hud"><div class="forms">
@@ -113,7 +113,6 @@ function render() {
       const form = forms.find(f => f.id === button.dataset.form);
       if (form) apply(form);
     });
-
     button.addEventListener("contextmenu", (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -126,6 +125,6 @@ function render() {
 
 OBR.onReady(async () => {
   if ((await OBR.player.getRole()) !== "GM") return;
-  await loadSelectedToken();
+  await loadSelectedImage();
   render();
 });
