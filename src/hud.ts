@@ -71,7 +71,7 @@ async function addFromLibrary() {
   if ((await OBR.player.getRole()) !== "GM" || !token) return;
 
   // Mantém o seletor na categoria correspondente ao elemento selecionado.
-  const picked = await OBR.assets.downloadImages(true, undefined, token.layer);
+  const picked = await OBR.assets.downloadImages(true, undefined, token.layer as "MAP" | "PROP" | "MOUNT" | "CHARACTER" | "ATTACHMENT" | "NOTE");
   if (!picked?.length) return;
   const urls = new Set(forms.map(f => f.image.url));
   const added: SavedForm[] = picked
