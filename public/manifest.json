@@ -1,8 +1,8 @@
 {
   "name": "Quick Change",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "manifest_version": 1,
- "description": "Troque rapidamente imagens de tokens salvas no Owlbear. Apenas para o GM.",
+  "description": "Troque rapidamente imagens de mapas, objetos, montarias, personagens, anexos e notas no Owlbear. Apenas para o GM.",
   "author": "Lukinha",
   "icon": "/icon.svg",
   "background_url": "/"
