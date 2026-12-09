@@ -72,9 +72,6 @@ async function applyForm(form: SavedForm) {
   await OBR.scene.items.updateItems([id], items => {
     const item = items[0];
     if (!item || !isImage(item)) return;
-
-    // Preserve the token's rendered size when the replacement image has
-    // different pixel dimensions.
     const old = item.image;
     if (old.width > 0 && old.height > 0 && form.image.width > 0 && form.image.height > 0) {
       item.scale.x *= old.width / form.image.width;
@@ -88,7 +85,7 @@ async function applyForm(form: SavedForm) {
 
 async function addFromLibrary() {
   if ((await OBR.player.getRole()) !== "GM" || !token) return;
-  const picked = await OBR.assets.downloadImages(true, undefined, "CHARACTER");
+  const picked = await OBR.assets.downloadImages(true, undefined, token.layer);
   if (!picked?.length) return;
 
   const existingUrls = new Set(forms.map(f => f.image.url));
@@ -129,21 +126,21 @@ async function renameForm(id: string) {
 
 function render() {
   if (!token) {
-    app.innerHTML = `<main><div class="empty">Token não encontrado.</div></main>`;
+    app.innerHTML = `<main><div class="empty">Imagem não encontrada.</div></main>`;
     return;
   }
 
   app.innerHTML = `
     <main>
       <header>
-        <div><div class="eyebrow">QUICK CHANGE</div><h1>${escapeHtml(token.name || "Token")}</h1></div>
+        <div><div class="eyebrow">QUICK CHANGE</div><h1>${escapeHtml(token.name || "Imagem")}</h1></div>
         <button class="iconBtn" id="close" title="Fechar">×</button>
       </header>
       <div class="actions">
         <button class="primary" id="library">＋ Adicionar da biblioteca</button>
         <button id="current">Salvar imagem atual</button>
       </div>
-      <div class="hint">As imagens abaixo ficam salvas neste token. Clique em uma para trocar instantaneamente.</div>
+      <div class="hint">As imagens abaixo ficam salvas neste elemento. Clique em uma para trocar instantaneamente.</div>
       <section class="grid">
         ${forms.length ? forms.map(f => `
           <article class="card" data-apply="${f.id}">
