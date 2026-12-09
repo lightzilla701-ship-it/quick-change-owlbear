@@ -85,7 +85,7 @@ async function applyForm(form: SavedForm) {
 
 async function addFromLibrary() {
   if ((await OBR.player.getRole()) !== "GM" || !token) return;
-  const picked = await OBR.assets.downloadImages(true, undefined, token.layer);
+  const picked = await OBR.assets.downloadImages(true, undefined, token.layer as "MAP" | "PROP" | "MOUNT" | "CHARACTER" | "ATTACHMENT" | "NOTE");
   if (!picked?.length) return;
 
   const existingUrls = new Set(forms.map(f => f.image.url));
