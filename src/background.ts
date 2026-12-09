@@ -12,9 +12,10 @@ OBR.onReady(async () => {
         min: 1,
         max: 1,
         permissions: ["UPDATE"],
+        // Todos os tipos de imagem do Owlbear: mapas, props, montarias,
+        // personagens, anexos e notas.
         every: [
-          { key: "type", value: "IMAGE" },
-          { key: "layer", value: "CHARACTER" }
+          { key: "type", value: "IMAGE" }
         ]
       }
     }],
